@@ -1,17 +1,14 @@
 # O'Tours & Travels website
 
-Plain HTML and CSS, with one small script. No build step: open `index.html`, or upload the folder to any web host.
+Static site: upload everything except `tools/` to any web host.
 
-- `index.html`: home page with month finder, trip planner and contact details
-- `international.html`, `domestic.html`, `wildlife.html`: packages
-- `assets/style.css`: all styling. Brand colours are at the top.
-- `assets/site.js`: WhatsApp planner, shortlist, rail buttons
-- `assets/img/`: logo (SVG and transparent PNG, dark and light) and destination artwork
+- `tools/destinations.py`: destinations, packages, stops, nights, highlights, best months
+- `tools/itineraries.py`: day-by-day plans, trip moods, map positions
+- `tools/build.py`: rebuilds every page. Run `python3 tools/build.py` after a change (no installs needed).
+- `assets/photos/`, `assets/video/`: pictures and films. File naming is explained at the top of `build.py`.
+- `assets/style.css`, `assets/site.js`: styling and features
 
-**Change a package:** find its `<article class="pack">`. In the route, `--n:2` is the number of nights and sets the length of the line; update the visible text to match, along with the total nights and the "Get price" message.
+Do not edit the HTML pages by hand; the next build overwrites them.
 
-**Use a photo instead of artwork:** put the photo in `assets/img/` and change the `src` of that `<img>`.
-
-**Change a best month:** edit the `m1` to `m12` classes on the home page rail, and the month strip on the package page.
-
-The Mona Sans font is under the SIL Open Font License (`assets/fonts/OFL.txt`).
+Route maps show coastlines only (Natural Earth, public domain) and no political borders.
+Mona Sans is under the SIL Open Font License (`assets/fonts/OFL.txt`).
