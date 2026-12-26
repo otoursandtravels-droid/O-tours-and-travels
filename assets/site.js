@@ -19,7 +19,8 @@
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   all('[data-film]').forEach(v => {
     const b = v.nextElementSibling, show = () => { b.textContent = v.paused ? 'Play film' : 'Pause film'; };
-    if (calm) { v.removeAttribute('autoplay'); v.pause(); }
+    v.muted = true;
+    if (calm) { v.removeAttribute('autoplay'); v.pause(); } else v.play().catch(show);
     v.addEventListener('play', show); v.addEventListener('pause', show);
     b.addEventListener('click', () => v.paused ? v.play().catch(() => {}) : v.pause());
     show();

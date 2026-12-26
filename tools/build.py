@@ -6,7 +6,7 @@ Pictures: drop <name>.jpg in assets/photos and it is used on the next build.
   <trip>.jpg              cover for one package, e.g. meghalaya.jpg
   <destination>-2.jpg ... extra gallery pictures
 Videos: assets/video/hero.mp4 and assets/video/wild.mp4. credits.json holds photo credits."""
-import json,math,os,re,html,glob
+import sys, json,math,os,re,html,glob
 from urllib.parse import quote
 from destinations import I,D,WL
 from itineraries import P,XY
@@ -27,11 +27,18 @@ def span(ms):
         else: runs.append([m])
     if len(runs)>1 and runs[0][0]==1 and runs[-1][-1]==12: runs=[runs[-1]+runs[0]]+runs[1:-1]
     return ', '.join(M[r[0]-1] if len(r)==1 else f'{M[r[0]-1]} to {M[r[-1]-1]}' for r in runs)
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from photos import caption
+from pages import PAGE
+film=lambda k:os.path.exists(ROOT+f'assets/video/{k}.mp4')
 have=lambda k:os.path.exists(ROOT+f'assets/photos/{k}.jpg')
 def img(*keys):
     for k in keys:
         if have(k): return f'assets/photos/{k}.jpg'
     return f'assets/img/{keys[-1]}.svg'
+def sm(p):
+    q=p.replace('assets/photos/','assets/photos/small/')
+    return q if os.path.exists(ROOT+q) else p
 T=[]
 for g,gn,l in GROUPS:
     for d in l:
@@ -113,7 +120,7 @@ def head(title,desc,b='',page='',cls=''):
     for g,gn,l in GROUPS:
         feat=dict(international='azerbaijan-georgia',domestic='kashmir',wildlife='bandhavgarh')[g]; f=next(t for t in T if t['d']==feat)
         menu+=f'''<li><a href="{b}{g}.html"{' aria-current="page"' if page==g else ''}>{gn}</a>
-      <div class="mega"><div class="wrap"><ul>{''.join(f'<li><a href="{b}{g}.html#{d[0]}">{e(d[1])}</a></li>' for d in l)}</ul><a class="shot" href="{b}trips/{f['s']}.html"><img src="{b}{f['img']}" alt="" loading="lazy"><b>{e(f['name'])}</b><span>{ND(f)}</span></a></div></div></li>'''
+      <div class="mega"><div class="wrap"><ul>{''.join(f'<li><a href="{b}{g}.html#{d[0]}">{e(d[1])}</a></li>' for d in l)}</ul><a class="shot" href="{b}trips/{f['s']}.html"><img src="{b}{sm(f['img'])}" alt="" loading="lazy"><b>{e(f['name'])}</b><span>{ND(f)}</span></a></div></div></li>'''
     return f'''<!DOCTYPE html>
 <html lang="en-IN">
 <head>
@@ -161,10 +168,11 @@ def foot(b=''):
 '''
 save=lambda t:f'<button class="heart" type="button" data-save="{t["s"]}" aria-pressed="false">{ic("heart")}<span class="vh">Shortlist {e(t["name"])}</span></button>'
 def tile(t,b='',cls=''):
-    return f'''<article class="tile {cls}" data-g="{t['g']}" data-d="{t['d']}" data-n="{t['n']}" data-m="{' '.join(map(str,t['months']))}" data-mood="{' '.join(t['mood'])}"><a href="{b}trips/{t['s']}.html"><img src="{b}{t['img']}" alt="{e(t['dn'])}" loading="lazy"><div><h3>{e(t['name'])}</h3><p>{ND(t)}</p><p class="via">{e(route(t))}</p></div></a>{save(t)}</article>'''
+    return f'''<article class="tile {cls}" data-g="{t['g']}" data-d="{t['d']}" data-n="{t['n']}" data-m="{' '.join(map(str,t['months']))}" data-mood="{' '.join(t['mood'])}"><a href="{b}trips/{t['s']}.html"><img src="{b}{sm(t['img'])}" alt="{e(t['dn'])}" loading="lazy"><div><h3>{e(t['name'])}</h3><p>{ND(t)}</p><p class="via">{e(route(t))}</p></div></a>{save(t)}</article>'''
 def video(name,poster,b=''):
     f=ROOT+f'assets/video/{name}.mp4'
-    return (f'<video autoplay muted loop playsinline poster="{b}{poster}" data-film><source src="{b}assets/video/{name}.mp4" type="video/mp4"></video><button class="pause" type="button" data-pause>Pause film</button>' if os.path.exists(f) else f'<img src="{b}{poster}" alt="">')
+    small=f'<source src="{b}assets/video/{name}-small.mp4" type="video/mp4" media="(max-width:700px)">' if film(name+'-small') else ''
+    return (f'<video autoplay muted loop playsinline poster="{b}{poster}" data-film>{small}<source src="{b}assets/video/{name}.mp4" type="video/mp4"></video><button class="pause" type="button" data-pause>Pause film</button>' if os.path.exists(f) else f'<img src="{b}{poster}" alt="">')
 def write(f,s):
     os.makedirs(os.path.dirname(ROOT+f) or '.',exist_ok=True); open(ROOT+f,'w',encoding='utf8').write(s)
 # rhythm of tile widths out of 12 columns
@@ -184,14 +192,15 @@ def filters():
   <label class="sel">Month<select id="q-m"><option value="">Any</option>{''.join(f'<option value="{i+1}">{m}</option>' for i,m in enumerate(MF))}</select></label>
   <label class="sel">Length<select id="q-n"><option value="">Any</option><option value="2-3">2 to 3 nights</option><option value="4-5">4 to 5 nights</option><option value="6-9">6 nights or more</option></select></label>
   <p id="q-c" role="status"></p><button type="reset">Clear</button></div></form>'''
-HERO={'international':('bali','The world, one good route at a time','Islands, old cities and two pairs of countries joined into single trips.'),
+FILM={'international':'maldives','domestic':'leh-ladakh','wildlife':'wild'}
+HERO={'international':('maldives-2','The world, one good route at a time','Islands, old cities and two pairs of countries joined into single trips.'),
 'domestic':('leh-ladakh','India, from the high lakes to land’s end','Mountains, deserts, backwaters and temple roads.'),
 'wildlife':('ranthambore','Into the forest, before sunrise','Six reserves, planned around the right zone and the right season.'),
-'packages':('mauritius-madagascar','Find the trip that fits','Filter by mood, month and how long you can get away.')}
+'packages':('thailand-2','Find the trip that fits','Filter by mood, month and how long you can get away.')}
 for g,(d,h,sub) in HERO.items():
     ts=[t for t in T if g in('packages',t['g'])]
     o=head(dict(international='International tours',domestic='India tours',wildlife='Wildlife tours',packages='All trips')[g]+' | O’Tours & Travels',sub,'',g,'over')
-    o+=f'<section class="cover short">'+(video('wild',img(d)) if g=='wildlife' else f'<img src="{img(d+"-wide",d)}" alt="">')+f'<div class="wrap"><h1>{h}</h1><p>{sub}</p></div></section>\n{filters()}\n<section class="wrap mosaic" id="grid">'
+    o+=f'<section class="cover short{" high" if g=="wildlife" else ""}">'+video(FILM.get(g,'-'),img(d))+f'<div class="wrap"><h1>{h}</h1><p>{sub}</p></div></section>\n{filters()}\n<section class="wrap mosaic" id="grid">'
     # one anchor per destination so menus can jump straight to it
     first=set(); m=mosaic(ts)
     def anc(x):
@@ -200,26 +209,28 @@ for g,(d,h,sub) in HERO.items():
         first.add(k); return x[0].replace('<article ',f'<article id="{k}" ',1)
     o+=re.sub(r'<article class="tile [^"]*" data-g="\w+" data-d="([\w-]+)"',anc,m)
     o+='</section>\n<p class="wrap none" id="none" hidden>Nothing matches all of that. Clear a filter, or <a href="index.html#plan">tell us what you have in mind</a>.</p>\n'
-    if g=='wildlife': o+='<section class="wrap note"><h2>Before you pick dates</h2><p>Core zones in most tiger reserves close for the monsoon, roughly July to September. Safari permits are limited, so weekends and holidays need early booking. Rafting at Dandeli depends on water released from the dam.</p></section>\n'
+    if g=='wildlife': o+='<section class="wrap note"><h2>Before you pick dates</h2><p>Core zones in most tiger reserves close for the monsoon, roughly July to September. Safari permits are limited, so weekends and holidays need early booking. Rafting at Dandeli depends on water released from the dam. Wildlife photographs show the animals you hope to see, and were not all taken in the reserve they sit beside.</p></section>\n'
     write(g+'.html',o+foot())
 
 # ---------- trip pages ----------
+assert not set(PAGE)-{t['s'] for t in T}
 INC=['Hotels or resorts for every night','Breakfast each day','Airport or station transfers','Sightseeing as described']
 OUT=['Flights and train fares','Visa fees, where needed','Travel insurance','Personal expenses and tips']
 for t in T:
     b='../'; dest=t['d']
-    gal=[k for k in [f'{dest}-{i}' for i in range(1,9)]+[dest] if have(k) and f'assets/photos/{k}.jpg'!=t['img']][:4]
+    line,pics=PAGE.get(t['s'],(t['intro'],None)); t['intro']=line
+    gal=[k for k in ([dest if n==1 else f'{dest}-{n}' for n in pics] if pics is not None else [f'{dest}-{i}' for i in range(2,9)]) if have(k)][:6]
     rel=[x for x in T if x['d']==dest and x is not t]; rel+=sorted((x for x in T if x['d']!=dest and x not in rel),key=lambda x:-(len(set(x['mood'])&set(t['mood']))*2+(x['g']==t['g'])*2-abs(x['n']-t['n'])*.5))
     rel=rel[:3]
     o=head(f"{t['name']}, {t['n']}N/{t['n']+1}D | O’Tours & Travels",f"{t['name']}: {ND(t)} in {t['dn']}. {', '.join(t['see'])}.",b,t['g'],'over')
-    o+=f'''<section class="cover trip"><img src="{b}{t['img']}" alt="{e(t['dn'])}"><div class="wrap"><p class="crumb"><a href="{b}{t['g']}.html">{t['gn']}</a> / <a href="{b}{t['g']}.html#{dest}">{e(t['dn'])}</a></p><h1>{e(t['name'])}</h1><p>{e(t['intro'])}</p></div></section>
+    o+=f'''<section class="cover trip">{video(next((k for k in (t['s'],dest) if film(k)),'-'),t['img'],b)}<div class="wrap"><p class="crumb"><a href="{b}{t['g']}.html">{t['gn']}</a> / <a href="{b}{t['g']}.html#{dest}">{e(t['dn'])}</a></p><h1>{e(t['name'])}</h1><p>{e(t['intro'])}</p></div></section>
 <div class="wrap facts"><dl><div><dt>Length</dt><dd>{ND(t)}</dd></div><div><dt>Best time</dt><dd>{span(t['months'])}</dd></div><div><dt>Good for</dt><dd>{', '.join(MOOD[m] for m in t['mood'])}</dd></div><div><dt>Price</dt><dd>On request, for your dates</dd></div></dl></div>
 <div class="wrap body">
   <div>
     <section><h2>What you’ll do</h2><ul class="see">{''.join(f'<li>{e(s)}</li>' for s in t['see'])}</ul></section>
-    <section><h2>The route</h2>{rmap(t)}<ol class="route">{''.join(f'<li style="--n:{n}"><b>{e(a)}</b> <span>{n} night{"s" if n>1 else ""}</span></li>' for a,n in t['stops'])}</ol></section>
+    <section><h2>The route</h2>{rmap(t) if dest!='maldives' else ''}<ol class="route">{''.join(f'<li style="--n:{n}"><b>{e(a)}</b> <span>{n} night{"s" if n>1 else ""}</span></li>' for a,n in t['stops'])}</ol></section>
     <section><h2>Day by day</h2><ol class="days">{''.join(f'<li><b>Day {i+1}</b><div><h3>{e(a)}</h3><p>{e(c)}</p></div></li>' for i,(a,c) in enumerate(t['days']))}</ol></section>
-    {'<section><h2>In pictures</h2><div class="gal n'+str(len(gal))+'">'+''.join(f'<button type="button" data-zoom="{b}assets/photos/{k}.jpg"><img src="{b}assets/photos/{k}.jpg" alt="{e(t["dn"])}" loading="lazy"></button>' for k in gal)+'</div></section>' if gal else ''}
+    {'<section><h2>In pictures</h2><div class="gal n'+str(len(gal))+'">'+''.join(f'<button type="button" data-zoom="{b}assets/photos/{k}.jpg"><img src="{b}{sm(f'assets/photos/{k}.jpg')}" alt="{e(caption(k))}" loading="lazy"><span>{e(caption(k))}</span></button>' for k in gal)+'</div></section>' if gal else ''}
     <section class="inc"><div><h2>Usually included</h2><ul>{''.join(f'<li>{x}</li>' for x in INC)}</ul></div><div><h2>Quoted separately</h2><ul>{''.join(f'<li>{x}</li>' for x in OUT)}</ul></div></section>
   </div>
   <aside><form class="ask" data-trip="{t['s']}"><h2>Get a price</h2>
@@ -238,7 +249,7 @@ for t in T:
 SIG=['azerbaijan-and-georgia-together','kashmir-valley','maldives-island-stay','bhutan-valleys','hills-and-backwaters','mauritius-and-madagascar-together','madurai-to-trivandrum']
 order='maldives rajasthan vietnam bali leh-ladakh dubai kerala kashmir thailand mauritius-madagascar temple-tour sikkim philippines uttarakhand azerbaijan-georgia bhutan singapore sri-lanka north-east karnataka kanha sikkim-darjeeling bandhavgarh ranthambore kali-dandeli bastar pench'.split()
 AD={d[0]:(g,d) for g,_,l in GROUPS for d in l}
-rail=''.join(f'<li class="{" ".join("m"+str(m) for m in AD[k][1][3])}"><a href="{AD[k][0]}.html#{k}"><img src="{img(k)}" alt="" loading="lazy"><b>{e(AD[k][1][1])}</b></a></li>' for k in order)
+rail=''.join(f'<li class="{" ".join("m"+str(m) for m in AD[k][1][3])}"><a href="{AD[k][0]}.html#{k}"><img src="{sm(img(k))}" alt="" loading="lazy"><b>{e(AD[k][1][1])}</b></a></li>' for k in order)
 opt=''.join(f'<optgroup label="{gn}">'+''.join(f'<option value="{d[0]}">{e(d[1])}</option>' for d in l)+'</optgroup>' for g,gn,l in GROUPS)
 mo=''.join(f'<option value="{i+1}">{m}</option>' for i,m in enumerate(MF))
 q=lambda n,o:''.join(f'<label><input type="radio" name="{n}" value="{v}"><span>{t}</span></label>' for v,t in o)
@@ -279,5 +290,5 @@ write('index.html',o+foot())
 if os.path.exists(ROOT+'assets/photos/credits.json'):
     c=json.load(open(ROOT+'assets/photos/credits.json'))
     write('credits.html',head('Photo credits | O’Tours & Travels','Photographers and licences.')+'<section class="wrap credits"><h1>Photo credits</h1><p>Thank you to the photographers. Pictures have been cropped and resized.</p><ul>'+''.join(f'<li><a href="{e(x["url"])}">{e(x["title"])}</a>, {e(x["by"])}, {e(x["licence"])}</li>' for x in c)+'</ul></section>'+foot())
-write('assets/trips.js','const TRIPS='+json.dumps([dict(s=t['s'],name=t['name'],d=t['dn'],g=t['g'],n=t['n'],m=t['months'],best=span(t['months']),mood=t['mood'],moods=', '.join(MOOD[m] for m in t['mood']),route=route(t),see=t['see'],img=t['img']) for t in T],ensure_ascii=False,indent=0)+';\n')
+write('assets/trips.js','const TRIPS='+json.dumps([dict(s=t['s'],name=t['name'],d=t['dn'],g=t['g'],n=t['n'],m=t['months'],best=span(t['months']),mood=t['mood'],moods=', '.join(MOOD[m] for m in t['mood']),route=route(t),see=t['see'],img=sm(t['img'])) for t in T],ensure_ascii=False,indent=0)+';\n')
 print(len(T),'trips;',sum(t['img'].endswith('jpg') for t in T),'with photos')

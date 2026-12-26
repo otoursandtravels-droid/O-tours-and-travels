@@ -24,7 +24,7 @@ const TRIPS=[
 "Desert safari with dinner at camp",
 "Dhow cruise at Dubai Marina"
 ],
-"img": "assets/img/dubai.svg"
+"img": "assets/photos/small/dubai.jpg"
 },
 {
 "s": "dubai-with-abu-dhabi",
@@ -51,7 +51,7 @@ const TRIPS=[
 "Louvre Abu Dhabi or Ferrari World",
 "Old Dubai by abra"
 ],
-"img": "assets/img/dubai.svg"
+"img": "assets/photos/small/dubai-2.jpg"
 },
 {
 "s": "dubai-family-holiday",
@@ -77,7 +77,7 @@ const TRIPS=[
 "Museum of the Future",
 "Global Village, in season"
 ],
-"img": "assets/img/dubai.svg"
+"img": "assets/photos/small/dubai-3.jpg"
 },
 {
 "s": "tea-hills-by-train",
@@ -104,7 +104,7 @@ const TRIPS=[
 "Hill-country train ride",
 "Nine Arch Bridge"
 ],
-"img": "assets/img/sri-lanka.svg"
+"img": "assets/photos/small/sri-lanka.jpg"
 },
 {
 "s": "ancient-cities-and-south-coast",
@@ -131,7 +131,7 @@ const TRIPS=[
 "Dambulla cave temple",
 "Galle Fort"
 ],
-"img": "assets/img/sri-lanka.svg"
+"img": "assets/photos/small/sri-lanka-2.jpg"
 },
 {
 "s": "maldives-island-stay",
@@ -159,7 +159,7 @@ const TRIPS=[
 "House-reef snorkelling",
 "Transfer by speedboat or seaplane"
 ],
-"img": "assets/img/maldives.svg"
+"img": "assets/photos/small/maldives.jpg"
 },
 {
 "s": "bangkok-and-pattaya",
@@ -187,7 +187,7 @@ const TRIPS=[
 "Temple of the Emerald Buddha",
 "Chao Phraya dinner cruise"
 ],
-"img": "assets/img/thailand.svg"
+"img": "assets/photos/small/thailand.jpg"
 },
 {
 "s": "phuket-and-krabi",
@@ -215,7 +215,7 @@ const TRIPS=[
 "Phang Nga Bay",
 "Krabi four-island tour"
 ],
-"img": "assets/img/thailand.svg"
+"img": "assets/photos/small/thailand-2.jpg"
 },
 {
 "s": "chiang-mai-to-koh-samui",
@@ -243,7 +243,7 @@ const TRIPS=[
 "Ethical elephant sanctuary",
 "Ang Thong marine park"
 ],
-"img": "assets/img/thailand.svg"
+"img": "assets/photos/small/thailand-3.jpg"
 },
 {
 "s": "ubud-and-seminyak",
@@ -272,7 +272,7 @@ const TRIPS=[
 "Uluwatu temple at sunset",
 "Bali swing and waterfalls"
 ],
-"img": "assets/img/bali.svg"
+"img": "assets/photos/small/bali.jpg"
 },
 {
 "s": "bali-with-nusa-penida",
@@ -301,7 +301,7 @@ const TRIPS=[
 "Snorkelling off Nusa Penida",
 "Mount Batur sunrise"
 ],
-"img": "assets/img/bali.svg"
+"img": "assets/photos/small/bali-2.jpg"
 },
 {
 "s": "hanoi-sapa-and-ha-long",
@@ -328,7 +328,7 @@ const TRIPS=[
 "Fansipan cable car",
 "Hanoi Old Quarter"
 ],
-"img": "assets/img/vietnam.svg"
+"img": "assets/photos/small/vietnam.jpg"
 },
 {
 "s": "da-nang-and-hoi-an",
@@ -355,7 +355,7 @@ const TRIPS=[
 "Hoi An by lantern light",
 "Basket boat ride"
 ],
-"img": "assets/img/vietnam.svg"
+"img": "assets/photos/small/vietnam-2.jpg"
 },
 {
 "s": "vietnam-north-to-south",
@@ -382,7 +382,7 @@ const TRIPS=[
 "Hoi An evening visit",
 "Cu Chi tunnels and Mekong Delta"
 ],
-"img": "assets/img/vietnam.svg"
+"img": "assets/photos/small/vietnam-3.jpg"
 },
 {
 "s": "singapore-city-break",
@@ -416,7 +416,7 @@ const TRIPS=[
 "Marina Bay evening show",
 "Night Safari"
 ],
-"img": "assets/img/singapore.svg"
+"img": "assets/photos/small/singapore.jpg"
 },
 {
 "s": "singapore-and-sentosa",
@@ -449,7 +449,7 @@ const TRIPS=[
 "Cable car and Wings of Time",
 "Singapore Zoo"
 ],
-"img": "assets/img/singapore.svg"
+"img": "assets/photos/small/singapore-2.jpg"
 },
 {
 "s": "cebu-bohol-and-boracay",
@@ -477,7 +477,7 @@ const TRIPS=[
 "Chocolate Hills",
 "Sunset paraw sailing"
 ],
-"img": "assets/img/philippines.svg"
+"img": "assets/photos/small/philippines.jpg"
 },
 {
 "s": "palawan-islands",
@@ -505,7 +505,7 @@ const TRIPS=[
 "Kayangan Lake",
 "Island-hopping by bangka"
 ],
-"img": "assets/img/philippines.svg"
+"img": "assets/photos/small/philippines-2.jpg"
 },
 {
 "s": "azerbaijan-and-georgia-together",
@@ -532,7 +532,7 @@ const TRIPS=[
 "Gobustan and mud volcanoes",
 "Gergeti Trinity Church, Kazbegi"
 ],
-"img": "assets/img/azerbaijan-georgia.svg"
+"img": "assets/photos/small/azerbaijan-georgia.jpg"
 },
 {
 "s": "mauritius-and-madagascar-together",
@@ -561,7 +561,7 @@ const TRIPS=[
 "Lemurs in Andasibe rainforest",
 "Avenue of the Baobabs"
 ],
-"img": "assets/img/mauritius-madagascar.svg"
+"img": "assets/photos/small/mauritius-madagascar.jpg"
 },
 {
 "s": "bhutan-valleys",
@@ -588,7 +588,7 @@ const TRIPS=[
 "Punakha Dzong",
 "Dochula Pass"
 ],
-"img": "assets/img/bhutan.svg"
+"img": "assets/photos/small/bhutan.jpg"
 },
 {
 "s": "jaipur-jodhpur-udaipur",
@@ -616,7 +616,7 @@ const TRIPS=[
 "Mehrangarh Fort",
 "Lake Pichola boat ride"
 ],
-"img": "assets/img/rajasthan.svg"
+"img": "assets/photos/small/rajasthan.jpg"
 },
 {
 "s": "desert-circuit",
@@ -644,7 +644,7 @@ const TRIPS=[
 "Jaisalmer Fort",
 "Junagarh Fort"
 ],
-"img": "assets/img/rajasthan.svg"
+"img": "assets/photos/small/rajasthan-2.jpg"
 },
 {
 "s": "lakes-and-hills",
@@ -672,7 +672,7 @@ const TRIPS=[
 "Kumbhalgarh fort wall",
 "Dilwara temples"
 ],
-"img": "assets/img/rajasthan.svg"
+"img": "assets/photos/small/rajasthan-3.jpg"
 },
 {
 "s": "nubra-and-pangong",
@@ -698,7 +698,7 @@ const TRIPS=[
 "Hunder sand dunes",
 "Pangong Lake at dawn"
 ],
-"img": "assets/img/leh-ladakh.svg"
+"img": "assets/photos/small/leh-ladakh.jpg"
 },
 {
 "s": "ladakh-in-depth",
@@ -724,7 +724,7 @@ const TRIPS=[
 "Thiksey and Hemis monasteries",
 "Tso Moriri lake"
 ],
-"img": "assets/img/leh-ladakh.svg"
+"img": "assets/photos/small/leh-ladakh-2.jpg"
 },
 {
 "s": "kashmir-valley",
@@ -755,7 +755,7 @@ const TRIPS=[
 "Gulmarg gondola",
 "Betaab and Aru valleys"
 ],
-"img": "assets/img/kashmir.svg"
+"img": "assets/photos/small/kashmir.jpg"
 },
 {
 "s": "gangtok-and-north-sikkim",
@@ -783,7 +783,7 @@ const TRIPS=[
 "Yumthang Valley",
 "Tsomgo Lake"
 ],
-"img": "assets/img/sikkim.svg"
+"img": "assets/photos/small/sikkim.jpg"
 },
 {
 "s": "sikkim-and-darjeeling-together",
@@ -811,7 +811,7 @@ const TRIPS=[
 "Darjeeling Himalayan Railway",
 "Rumtek Monastery"
 ],
-"img": "assets/img/sikkim-darjeeling.svg"
+"img": "assets/photos/small/sikkim-darjeeling.jpg"
 },
 {
 "s": "meghalaya",
@@ -840,7 +840,7 @@ const TRIPS=[
 "Dawki river boating",
 "Nohkalikai Falls"
 ],
-"img": "assets/img/north-east.svg"
+"img": "assets/photos/small/north-east.jpg"
 },
 {
 "s": "kaziranga-and-meghalaya",
@@ -869,7 +869,7 @@ const TRIPS=[
 "Kamakhya Temple",
 "Mawlynnong village"
 ],
-"img": "assets/img/north-east.svg"
+"img": "assets/photos/small/north-east-2.jpg"
 },
 {
 "s": "tawang-arunachal",
@@ -898,7 +898,7 @@ const TRIPS=[
 "Sela Pass",
 "Madhuri Lake"
 ],
-"img": "assets/img/north-east.svg"
+"img": "assets/photos/small/north-east-3.jpg"
 },
 {
 "s": "hills-and-backwaters",
@@ -927,7 +927,7 @@ const TRIPS=[
 "Munnar tea estates",
 "Kathakali performance"
 ],
-"img": "assets/img/kerala.svg"
+"img": "assets/photos/small/kerala.jpg"
 },
 {
 "s": "kerala-end-to-end",
@@ -956,7 +956,7 @@ const TRIPS=[
 "Periyar lake",
 "Kovalam beach"
 ],
-"img": "assets/img/kerala.svg"
+"img": "assets/photos/small/kerala-2.jpg"
 },
 {
 "s": "madurai-to-trivandrum",
@@ -985,7 +985,7 @@ const TRIPS=[
 "Vivekananda Rock",
 "Padmanabhaswamy Temple"
 ],
-"img": "assets/img/temple-tour.svg"
+"img": "assets/photos/small/temple-tour.jpg"
 },
 {
 "s": "haridwar-rishikesh-mussoorie",
@@ -1013,7 +1013,7 @@ const TRIPS=[
 "River rafting, in season",
 "Kempty Falls"
 ],
-"img": "assets/img/uttarakhand.svg"
+"img": "assets/photos/small/uttarakhand.jpg"
 },
 {
 "s": "nainital-kausani-corbett",
@@ -1041,7 +1041,7 @@ const TRIPS=[
 "Himalayan view from Kausani",
 "Jeep safari in Corbett"
 ],
-"img": "assets/img/uttarakhand.svg"
+"img": "assets/photos/small/uttarakhand-2.jpg"
 },
 {
 "s": "kedarnath-and-badrinath",
@@ -1069,7 +1069,7 @@ const TRIPS=[
 "Badrinath Temple",
 "Mana village"
 ],
-"img": "assets/img/uttarakhand.svg"
+"img": "assets/photos/small/uttarakhand-3.jpg"
 },
 {
 "s": "mysuru-and-coorg",
@@ -1097,7 +1097,7 @@ const TRIPS=[
 "Coffee estate walk",
 "Abbey Falls"
 ],
-"img": "assets/img/karnataka.svg"
+"img": "assets/photos/small/karnataka.jpg"
 },
 {
 "s": "hampi-badami-gokarna",
@@ -1125,7 +1125,7 @@ const TRIPS=[
 "Badami cave temples",
 "Om Beach"
 ],
-"img": "assets/img/karnataka.svg"
+"img": "assets/photos/small/karnataka-2.jpg"
 },
 {
 "s": "pench-safari",
@@ -1156,7 +1156,7 @@ const TRIPS=[
 "Leopard, wild dog and gaur country",
 "Easy to reach from Nagpur"
 ],
-"img": "assets/img/pench.svg"
+"img": "assets/photos/small/pench.jpg"
 },
 {
 "s": "kanha-safari",
@@ -1187,7 +1187,7 @@ const TRIPS=[
 "Barasingha in the meadows",
 "Bamni Dadar sunset point"
 ],
-"img": "assets/img/kanha.svg"
+"img": "assets/photos/small/kanha.jpg"
 },
 {
 "s": "bandhavgarh-safari",
@@ -1218,7 +1218,7 @@ const TRIPS=[
 "Tiger tracking with local guides",
 "Reclining Vishnu, when open"
 ],
-"img": "assets/img/bandhavgarh.svg"
+"img": "assets/photos/small/bandhavgarh.jpg"
 },
 {
 "s": "ranthambore-safari",
@@ -1249,7 +1249,7 @@ const TRIPS=[
 "Ranthambore Fort and Ganesh temple",
 "Pairs well with Jaipur"
 ],
-"img": "assets/img/ranthambore.svg"
+"img": "assets/photos/small/ranthambore.jpg"
 },
 {
 "s": "kali-and-dandeli-rafting",
@@ -1279,7 +1279,7 @@ const TRIPS=[
 "Jungle safari in Kali Tiger Reserve",
 "Hornbill watching"
 ],
-"img": "assets/img/kali-dandeli.svg"
+"img": "assets/photos/small/kali-dandeli.jpg"
 },
 {
 "s": "bastar-with-kanger-valley-national-park",
@@ -1307,6 +1307,6 @@ const TRIPS=[
 "Kotumsar cave",
 "Dhokra craft villages"
 ],
-"img": "assets/img/bastar.svg"
+"img": "assets/photos/small/bastar.jpg"
 }
 ];
