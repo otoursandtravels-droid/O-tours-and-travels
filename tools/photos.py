@@ -81,7 +81,7 @@ def get(a):
     if pos:
         w,h=map(int,subprocess.check_output(['identify','-format','%w %h',f]).split()); k=int(w*.72)
         crop=['-crop',f'{w}x{k}+0+{int((h-k)*float(pos))}','+repage']
-    subprocess.run(['convert',f,'-auto-orient',*crop,'-resize','1800x1500>','-strip','-interlace','JPEG','-sampling-factor','4:2:0','-quality','78',f],check=True)
+    subprocess.run(['convert',f,'-auto-orient',*crop,'-resize','1800x2700>','-strip','-interlace','JPEG','-sampling-factor','4:2:0','-quality','78',f],check=True)
 if __name__=='__main__':
     os.makedirs(OUT,exist_ok=True)
     jobs=[(d if n==0 else f'{d}-{n+1}',s) for d,l in S.items() for n,s in enumerate(l)]
